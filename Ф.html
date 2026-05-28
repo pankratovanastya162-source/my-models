@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Образ семьи – компактная модель (пересечения 🔄)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #eef2f8;
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #dce5ef;
+        }
+        .header {
+            background: #1e3c5c;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .header p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: #f4f7fb;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 5px 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e3c5c;
+            background: #eef2f8;
+            font-family: inherit;
+        }
+        .tab-btn.active {
+            background: #2c7fb8;
+            color: white;
+        }
+        .layers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px;
+        }
+        .layer-card {
+            flex: 1;
+            min-width: 280px;
+            background: #fdfdfd;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf2;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .layer-card.hide {
+            display: none;
+        }
+        .layer-header {
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            text-align: center;
+        }
+        .layer-1 .layer-header { background: #2c5a7a; }
+        .layer-2 .layer-header { background: #5a8aa8; }
+        .layer-3 .layer-header { background: #e09d5e; }
+        .layer-content {
+            padding: 10px;
+            font-size: 0.68rem;
+            line-height: 1.35;
+            color: #2c3e4e;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+        .frem-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .frem-tag {
+            background: #f0f4f9;
+            padding: 3px 8px;
+            border-radius: 18px;
+            font-size: 0.65rem;
+            color: #1e3c5c;
+            cursor: default;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .frem-tag.shared {
+            background: #fff3e0;
+            border: 1px dashed #e09d5e;
+            cursor: help;
+        }
+        .shared-icon {
+            margin-right: 2px;
+            font-size: 0.65rem;
+        }
+        .note {
+            font-size: 0.6rem;
+            color: #8aa0b5;
+            margin-top: 8px;
+            text-align: center;
+            border-top: 1px solid #eef2f8;
+            padding-top: 6px;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 0.6rem;
+            color: #6c86a0;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 850px) {
+            .layers { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Интегративная модель образа семьи</h1>
+        <p>пересекающиеся смысловые зоны (общие фреймы помечены 🔄)</p>
+    </div>
+    <div class="tabs">
+        <button class="tab-btn active" data-view="all">Все слои</button>
+        <button class="tab-btn" data-view="layer1">Политический нарратив</button>
+        <button class="tab-btn" data-view="layer2">Ассоциативное поле</button>
+        <button class="tab-btn" data-view="layer3">Личные рассуждения</button>
+    </div>
+    <div class="layers">
+        <div class="layer-card layer-1" data-layer="layer1">
+            <div class="layer-header">📢 Политический нарратив (внешний слой)</div>
+            <div class="layer-content"><div class="frem-list" id="layer1-list"></div><div class="note">Источник: корпусный анализ</div></div>
+        </div>
+        <div class="layer-card layer-2" data-layer="layer2">
+            <div class="layer-header">💭 Ассоциативное поле (быстрые реакции)</div>
+            <div class="layer-content"><div class="frem-list" id="layer2-list"></div><div class="note">Источник: ассоциативный эксперимент</div></div>
+        </div>
+        <div class="layer-card layer-3" data-layer="layer3">
+            <div class="layer-header">📖 Личные рассуждения (глубинные смыслы)</div>
+            <div class="layer-content"><div class="frem-list" id="layer3-list"></div><div class="note">Источник: мини-сочинения</div></div>
+        </div>
+    </div>
+    <div class="footer">🔄 Общие фреймы (наведите курсор). Выбирайте вкладки для анализа каждого слоя отдельно.</div>
+</div>
+
+<script>
+    const framesData = {
+        layer1: [
+            { name: "поддержка семей", sharedWith: [2,3] }, { name: "многодетная семья", sharedWith: [] },
+            { name: "семья с детьми", sharedWith: [2,3] }, { name: "российская семья", sharedWith: [] },
+            { name: "семейные ценности", sharedWith: [3] }, { name: "традиционные семейные ценности", sharedWith: [3] },
+            { name: "институт семьи", sharedWith: [] }, { name: "семейная ипотека", sharedWith: [] },
+            { name: "выплаты / пособия", sharedWith: [] }, { name: "материнский капитал", sharedWith: [] },
+            { name: "государственная поддержка", sharedWith: [] }, { name: "защита семьи", sharedWith: [2,3] },
+            { name: "семья погибшего", sharedWith: [] }, { name: "семьи военнослужащих", sharedWith: [] },
+            { name: "члены семей", sharedWith: [] }, { name: "статус многодетной семьи", sharedWith: [] },
+            { name: "Год семьи", sharedWith: [] }, { name: "семейноцентричность", sharedWith: [] },
+            { name: "традиционная семья", sharedWith: [] }, { name: "Россия — одна большая семья", sharedWith: [] },
+            { name: "демографическая политика", sharedWith: [] }, { name: "студенческая семья", sharedWith: [] },
+            { name: "молодая семья", sharedWith: [] }, { name: "нуждающиеся семьи", sharedWith: [] },
+            { name: "неполная семья", sharedWith: [] }
+        ],
+        layer2: [
+            { name: "любовь", sharedWith: [3] }, { name: "дом", sharedWith: [] }, { name: "забота", sharedWith: [3] },
+            { name: "поддержка", sharedWith: [1,3] }, { name: "тепло", sharedWith: [] }, { name: "уют", sharedWith: [] },
+            { name: "счастье", sharedWith: [3] }, { name: "дети", sharedWith: [1,3] }, { name: "мама", sharedWith: [] },
+            { name: "радость", sharedWith: [] }, { name: "добро", sharedWith: [] }, { name: "взаимопонимание", sharedWith: [3] },
+            { name: "уважение", sharedWith: [3] }, { name: "доверие", sharedWith: [3] }, { name: "папа", sharedWith: [] },
+            { name: "родители", sharedWith: [] }, { name: "спокойствие", sharedWith: [] }, { name: "опора", sharedWith: [3] },
+            { name: "понимание", sharedWith: [3] }, { name: "помощь", sharedWith: [] }, { name: "ответственность", sharedWith: [3] },
+            { name: "дружба", sharedWith: [] }, { name: "бабушка", sharedWith: [] }, { name: "дедушка", sharedWith: [] },
+            { name: "комфорт", sharedWith: [] }, { name: "воспитание", sharedWith: [] }, { name: "смех", sharedWith: [] },
+            { name: "безопасность", sharedWith: [1,3] }, { name: "сестра", sharedWith: [] }, { name: "брат", sharedWith: [] },
+            { name: "еда / кухня", sharedWith: [] }, { name: "очаг", sharedWith: [] }, { name: "праздник", sharedWith: [] },
+            { name: "кот", sharedWith: [] }, { name: "защита", sharedWith: [1,3] }, { name: "честность", sharedWith: [] },
+            { name: "верность", sharedWith: [] }, { name: "отдых", sharedWith: [] }, { name: "дача", sharedWith: [] },
+            { name: "традиция", sharedWith: [1] }, { name: "принятие", sharedWith: [] }, { name: "бескорыстная любовь", sharedWith: [3] },
+            { name: "безусловная любовь", sharedWith: [3] }, { name: "всеобъемлющая забота", sharedWith: [3] },
+            { name: "отчий дом", sharedWith: [] }, { name: "место, где ждут", sharedWith: [] }, { name: "душевное тепло", sharedWith: [] },
+            { name: "семейный очаг", sharedWith: [] }, { name: "близость", sharedWith: [] }, { name: "объятия", sharedWith: [] },
+            { name: "совместный досуг", sharedWith: [] }, { name: "семейные праздники", sharedWith: [] }, { name: "родственные узы", sharedWith: [] },
+            { name: "надежда", sharedWith: [] }, { name: "вера", sharedWith: [] }, { name: "деньги", sharedWith: [] }
+        ],
+        layer3: [
+            { name: "самые близкие люди", sharedWith: [] }, { name: "родные люди", sharedWith: [] }, { name: "любовь", sharedWith: [2] },
+            { name: "бескорыстная любовь", sharedWith: [2] }, { name: "безусловная любовь", sharedWith: [2] }, { name: "поддержка", sharedWith: [1,2] },
+            { name: "опора", sharedWith: [2] }, { name: "помощь", sharedWith: [] }, { name: "забота", sharedWith: [2] },
+            { name: "всеобъемлющая забота", sharedWith: [2] }, { name: "дом", sharedWith: [] }, { name: "отчий дом", sharedWith: [] },
+            { name: "место, где ждут", sharedWith: [] }, { name: "тепло", sharedWith: [] }, { name: "душевное тепло", sharedWith: [] },
+            { name: "семейный очаг", sharedWith: [] }, { name: "уют", sharedWith: [] }, { name: "комфорт", sharedWith: [] },
+            { name: "спокойствие", sharedWith: [] }, { name: "понимание", sharedWith: [2] }, { name: "взаимопонимание", sharedWith: [2] },
+            { name: "уважение", sharedWith: [2] }, { name: "доверие", sharedWith: [2] }, { name: "честность", sharedWith: [] },
+            { name: "верность", sharedWith: [] }, { name: "ответственность", sharedWith: [2] }, { name: "связь поколений", sharedWith: [] },
+            { name: "смысл жизни", sharedWith: [] }, { name: "крепкая семья", sharedWith: [] }, { name: "уважение старших", sharedWith: [] },
+            { name: "защита от мира", sharedWith: [] }, { name: "стабильность", sharedWith: [] }, { name: "уверенность", sharedWith: [] },
+            { name: "крепость / островок безопасности", sharedWith: [] }, { name: "мораль / нравственность", sharedWith: [] },
+            { name: "радость бытия", sharedWith: [] }, { name: "вдохновение", sharedWith: [] }, { name: "дети", sharedWith: [1,2] },
+            { name: "счастье", sharedWith: [2] }, { name: "безопасность", sharedWith: [1,2] }, { name: "традиции", sharedWith: [1] }
+        ]
+    };
+
+    function renderLayer(layerKey, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const frames = framesData[layerKey];
+        container.innerHTML = '';
+        frames.forEach(frame => {
+            const isShared = frame.sharedWith && frame.sharedWith.length > 0;
+            let tooltipText = '';
+            if (isShared) {
+                const layers = [];
+                if (frame.sharedWith.includes(1)) layers.push('политическом нарративе');
+                if (frame.sharedWith.includes(2)) layers.push('ассоциативном поле');
+                if (frame.sharedWith.includes(3)) layers.push('личных рассуждениях');
+                tooltipText = `🔄 также встречается в ${layers.join(' и ')}`;
+            }
+            const span = document.createElement('span');
+            span.className = 'frem-tag' + (isShared ? ' shared' : '');
+            if (isShared) {
+                span.setAttribute('title', tooltipText);
+                span.innerHTML = `<span class="shared-icon">🔄</span> ${frame.name}`;
+            } else {
+                span.textContent = frame.name;
+            }
+            container.appendChild(span);
+        });
+    }
+
+    renderLayer('layer1', 'layer1-list');
+    renderLayer('layer2', 'layer2-list');
+    renderLayer('layer3', 'layer3-list');
+
+    const btns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.layer-card');
+    function setView(viewId) {
+        cards.forEach(card => {
+            const layer = card.dataset.layer;
+            if (viewId === 'all') card.classList.remove('hide');
+            else card.classList.toggle('hide', layer !== viewId);
+        });
+        btns.forEach(btn => {
+            const v = btn.dataset.view;
+            btn.classList.toggle('active', v === viewId);
+        });
+    }
+    btns.forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)));
+    setView('all');
+</script>
+</body>
+</html>
